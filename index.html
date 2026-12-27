@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a100e" />
+    <meta
+      name="description"
+      content="codetype 是一个本地优先的代码打字训练场：用真实代码练习，找出拖慢你的那些符号。"
+    />
+    <title>codetype · 用真实代码练打字</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <button class="brand" id="brand-button" type="button" aria-label="codetype，回到首页">
+        <span class="brand-brace">{</span>
+        <span class="brand-name">codetype</span>
+        <span class="brand-brace">}</span>
+        <span class="brand-cursor" aria-hidden="true"></span>
+      </button>
+
+      <nav class="topnav" id="landing-nav" aria-label="主导航">
+        <a class="nav-link" href="#library">内置片段</a>
+        <button class="nav-link nav-button" id="nav-import" type="button">导入代码</button>
+        <span class="local-pill"><span class="local-dot" aria-hidden="true"></span>本地运行</span>
+      </nav>
+
+      <button class="nav-link nav-button session-exit" id="session-exit" type="button" hidden>
+        <span id="session-exit-label">退出练习</span> <kbd>Esc</kbd>
+      </button>
+    </header>
+
+    <main>
+      <!-- ───────────────────────── Landing ───────────────────────── -->
+      <section class="screen landing" id="screen-landing">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-mark">//</span> 代码打字训练场</p>
+            <h1>
+              别练 lorem ipsum。<br />
+              <span class="text-accent"><span class="accent-phrase">练你每天</span><span class="accent-phrase">真正写的代码。</span></span>
+            </h1>
+            <p class="hero-lead">
+              codetype 把真实风格的代码变成三分钟练习，并找出拖慢你的那些符号：<code>=&gt;</code>、<code>{}</code>、<code>!==</code>…… 不是背键位，是把手感练成本能。
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn--primary btn--large" id="hero-start" type="button">
+                选一段，开始敲
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+              <button class="btn btn--secondary btn--large" id="hero-import" type="button">
+                导入我的代码
+              </button>
+            </div>
+            <ul class="hero-proof" aria-label="产品特性">
+              <li>本地运行</li>
+              <li>代码不上传</li>
+              <li>无需登录</li>
+            </ul>
+            <p class="hero-record" id="hero-record" hidden></p>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="preview-orbit preview-orbit--one"></div>
+            <div class="preview-orbit preview-orbit--two"></div>
+            <div class="report-preview">
+              <div class="preview-head">
+                <span class="preview-kicker"><span class="pulse-dot"></span>练习成绩单</span>
+                <span class="lang-chip" data-lang="javascript"><i></i>JavaScript</span>
+              </div>
+              <div class="preview-main">
+                <div class="preview-score">
+                  <span class="preview-wpm">68</span>
+                  <span class="preview-unit">WPM</span>
+                </div>
+                <div class="preview-ring">
+                  <span class="preview-ring-inner"><strong>97%</strong><small>准确率</small></span>
+                </div>
+              </div>
+              <div class="preview-divider"></div>
+              <div class="preview-label">
+                <span>符号手感热力图</span>
+                <small>本次练习</small>
+              </div>
+              <div class="preview-keys">
+                <span class="keycap hot">=&gt;</span>
+                <span class="keycap warm">!==</span>
+                <span class="keycap cool">()</span>
+                <span class="keycap warm">{}</span>
+                <span class="keycap cool">;</span>
+                <span class="keycap warm">+=</span>
+              </div>
+              <div class="preview-legend">
+                <span><i class="legend-dot legend-dot--cool"></i>手很稳</span>
+                <span><i class="legend-dot legend-dot--warm"></i>偶尔迟疑</span>
+                <span><i class="legend-dot legend-dot--hot"></i>重点加练</span>
+              </div>
+            </div>
+            <div class="float-note float-note--top">
+              <span class="float-note-icon">◆</span>
+              <span><strong>68 WPM</strong><small>新纪录</small></span>
+            </div>
+            <div class="float-note float-note--bottom">
+              <span class="float-note-code">=&gt;</span>
+              <span><strong>今天的手滑王</strong><small>失误 3 次</small></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="library" id="library" aria-labelledby="library-title">
+          <div class="section-head">
+            <div class="section-copy">
+              <p class="eyebrow"><span class="eyebrow-mark">01</span> / 选择练习</p>
+              <h2 id="library-title">挑一段顺手的代码</h2>
+              <p class="section-desc">六段高频代码，覆盖三种语言。第一次来？从带“热身”标签的开始。</p>
+            </div>
+            <div class="filter-row" id="filter-row" role="group" aria-label="按语言筛选">
+              <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+              <button class="filter-btn" type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
+              <button class="filter-btn" type="button" data-filter="typescript" aria-pressed="false">TypeScript</button>
+              <button class="filter-btn" type="button" data-filter="python" aria-pressed="false">Python</button>
+            </div>
+          </div>
+
+          <div class="snippet-grid" id="snippet-grid"></div>
+        </section>
+
+        <section class="how" aria-labelledby="how-title">
+          <div class="section-head section-head--compact">
+            <div class="section-copy">
+              <p class="eyebrow"><span class="eyebrow-mark">02</span> / 怎么练</p>
+              <h2 id="how-title">不只测手速，更看手感</h2>
+            </div>
+          </div>
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">01</span>
+              <h3>用真实代码，不用单词表</h3>
+              <p>闭包、泛型、装饰器——敲的是有意义的代码，练完下次写它时手指会记得路。</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">02</span>
+              <h3>逐字反馈，错在哪里一眼看到</h3>
+              <p>敲错不会跳过当前位置，而是记下这次失误。先把符号敲对，速度自然会跟上来。</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">03</span>
+              <h3>生成你的符号热力图</h3>
+              <p>结束后告诉你哪些符号最常卡壳，比如 <code>=&gt;</code>、<code>!==</code> 或 <code>{}</code>，还能保存成绩卡分享。</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- ───────────────────────── Typing ───────────────────────── -->
+      <section class="screen session" id="screen-typing" hidden>
+        <div class="session-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-mark">//</span> 练习进行中</p>
+            <h1 class="session-title" id="session-title"></h1>
+          </div>
+          <span class="lang-chip lang-chip--large" id="session-lang"><i></i><span></span></span>
+        </div>
+
+        <div class="stats-grid" aria-label="实时指标">
+          <div class="stat-card stat-card--primary">
+            <span class="stat-label">WPM</span>
+            <strong class="stat-value" id="stat-wpm">0</strong>
+            <span class="stat-hint">每分钟正确字符 ÷ 5</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">准确率</span>
+            <strong class="stat-value" id="stat-accuracy">100%</strong>
+            <span class="stat-hint" id="stat-accuracy-hint">敲对次数 ÷ 总击键</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">用时</span>
+            <strong class="stat-value" id="stat-time">0:00</strong>
+            <span class="stat-hint">首次击键后开始计时</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">失误</span>
+            <strong class="stat-value" id="stat-misses">0</strong>
+            <span class="stat-hint" id="stat-misses-hint">别急，先求准</span>
+          </div>
+        </div>
+
+        <div class="editor-shell">
+          <div class="editor-head">
+            <div class="editor-file">
+              <span class="editor-file-icon">&lt;/&gt;</span>
+              <span id="editor-title"></span>
+            </div>
+            <div class="editor-meta">
+              <span id="editor-progress-text">0 / 0 字符</span>
+              <span class="pill pill--soft" id="indent-pill">行首缩进 · 自动跳过</span>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+          <div class="editor-scroll" id="editor-scroll" tabindex="-1">
+            <pre class="code-view" id="code-view" aria-label="待练习代码"></pre>
+          </div>
+          <div class="editor-foot">
+            <div class="shortcuts">
+              <span><kbd>Enter</kbd> 换行</span>
+              <span><kbd>Backspace</kbd> 退格</span>
+              <span><kbd>Esc</kbd> 退出</span>
+            </div>
+            <span class="typing-tip" id="typing-tip">敲下第一个字符开始计时</span>
+          </div>
+        </div>
+        <p class="sr-only" id="typing-live" aria-live="polite"></p>
+      </section>
+
+      <!-- ───────────────────────── Summary ───────────────────────── -->
+      <section class="screen summary" id="screen-summary" tabindex="-1" hidden>
+        <div class="summary-head">
+          <p class="eyebrow"><span class="eyebrow-mark">//</span> 训练完成</p>
+          <div class="summary-title-row">
+            <h1 id="summary-headline">这一遍，敲完了。</h1>
+            <span class="record-badge" id="record-badge" hidden>◆ 新纪录</span>
+          </div>
+          <p class="summary-sub"><span id="summary-snippet"></span><span class="summary-dot">·</span><span id="summary-verdict"></span></p>
+        </div>
+
+        <div class="summary-grid">
+          <div class="result-card result-card--wpm">
+            <span class="result-label">WPM <small>每分钟词数</small></span>
+            <div class="result-wpm-row">
+              <strong class="result-wpm" id="result-wpm">0</strong>
+              <span class="result-wpm-note" id="result-wpm-note"></span>
+            </div>
+            <span class="result-deco" aria-hidden="true">{ }</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">准确率</span>
+            <strong class="result-value" id="result-accuracy">100%</strong>
+            <small class="result-note" id="result-attempts"></small>
+          </div>
+          <div class="result-card">
+            <span class="result-label">用时</span>
+            <strong class="result-value" id="result-time">0:00</strong>
+            <small class="result-note" id="result-time-note"></small>
+          </div>
+          <div class="result-card">
+            <span class="result-label">敲下字符</span>
+            <strong class="result-value" id="result-chars">0</strong>
+            <small class="result-note" id="result-chars-note"></small>
+          </div>
+        </div>
+
+        <div class="heat-panel">
+          <div class="heat-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-mark">//</span> SYMBOL HEATMAP</p>
+              <h2>符号热力图</h2>
+            </div>
+            <div class="heat-legend" aria-label="热力图图例">
+              <span><i class="legend-dot legend-dot--cool"></i>零失误</span>
+              <span><i class="legend-dot legend-dot--warm"></i>偶有失误</span>
+              <span><i class="legend-dot legend-dot--hot"></i>重点加练</span>
+            </div>
+          </div>
+          <p class="heat-desc">颜色越暖，代表这个符号让你多停了几下。只统计本次实际敲到的符号，悬停查看命中与失误次数。</p>
+          <div class="heatmap" id="symbol-heatmap"></div>
+          <div class="weak-spot" id="weak-spot"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button class="btn btn--primary btn--large" id="btn-retry" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            再练一次
+          </button>
+          <button class="btn btn--secondary btn--large" id="btn-library" type="button">换一段代码</button>
+          <button class="btn btn--outline btn--large" id="btn-save-card" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12M7 10l5 5 5-5M4 19h16" />
+            </svg>
+            保存成绩卡 PNG
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-brand">codetype <small>v0.1.0</small></span>
+      <span class="footer-note">所有代码只在浏览器里处理 · 不上传 · 不追踪</span>
+    </footer>
+
+    <!-- ───────────────────────── Import modal ───────────────────────── -->
+    <div class="modal-backdrop" id="import-modal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="import-title">
+        <button class="modal-close" id="import-close" type="button" aria-label="关闭导入窗口">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <p class="eyebrow"><span class="eyebrow-mark">//</span> 自带代码</p>
+        <h2 id="import-title">导入你的代码</h2>
+        <p class="modal-desc">粘贴一段代码，或拖入本地文件。内容只在当前浏览器里读取，不会上传到任何地方。</p>
+
+        <div class="import-toolbar">
+          <label class="select-wrap" for="import-language">
+            <span>语言</span>
+            <select id="import-language">
+              <option value="auto">自动识别</option>
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="python">Python</option>
+              <option value="plaintext">其他 / 纯文本</option>
+            </select>
+          </label>
+          <label class="btn btn--tiny btn--secondary file-button">
+            选择本地文件
+            <input type="file" id="import-file" accept=".js,.jsx,.mjs,.cjs,.ts,.tsx,.py,.txt,.go,.rs,.java,.c,.h,.cpp,.cs,.rb,.php,.css,.html,.json,.md,text/plain" />
+          </label>
+          <span class="import-file-name" id="import-file-name"></span>
+        </div>
+
+        <div class="import-editor-wrap" id="import-dropzone">
+          <textarea id="import-textarea" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="// 把代码粘贴到这里…&#10;function hello(name) {&#10;  return 'Hello, ' + name;&#10;}"></textarea>
+          <div class="drop-overlay" id="drop-overlay" aria-hidden="true">松开鼠标，读取文件</div>
+        </div>
+        <div class="import-meta">
+          <span id="import-count">0 行 · 0 字符</span>
+          <span class="import-note">建议 5–40 行；非 ASCII 字符与行首缩进会自动跳过</span>
+        </div>
+        <p class="form-error" id="import-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button class="btn btn--ghost" id="import-cancel" type="button">取消</button>
+          <button class="btn btn--primary" id="import-start" type="button" disabled>开始练习 →</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="js/engine.js"></script>
+    <script src="js/snippets.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "codetype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "用真实代码练打字，并找出拖慢你的那些符号。",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node tests/engine.test.cjs"
+  }
+}
